@@ -22,6 +22,6 @@ ollama serve
 
 See the `docs/` directory for full guides. See `website/` for the static HTML site.
 
-**Credits:** Asadle Dynamics, LLC
+**Credits:** Asdale Dynamics, LLC
 
 **License:** MIT
