@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Nurse Admin Assistant Guide</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #333; }
+    h1, h2, h3 { color: #2563eb; }
+    code { background: #f3f4f6; padding: 0.2em 0.4em; border-radius: 4px; }
+    pre { background: #f3f4f6; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+    .container { border-top: 4px solid #2563eb; padding-top: 2rem; }
+  </style>
+</head>
+<body>
+  <h1>AI Nurse Admin Assistant Guide</h1>
+  <p><em>Substantive beginner manual for nurse educators on using local AI for administrative tasks</em></p>
+
+  <div class="container">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#getting-started">Getting Started</a></li>
+      <li><a href="#prompt-templates">Prompt Templates</a></li>
+      <li><a href="#privacy-and-ethics">Privacy & Ethics</a></li>
+    </ol>
+  </div>
+
+  <section id="getting-started">
+    <h2>Getting Started</h2>
+    <p>This guide helps nurse educators incorporate local, privacy-preserving AI into administrative workflows using <strong>Ollama</strong> and open-source LLMs.</p>
+    <ul>
+      <li>Install Ollama: <code>curl -fsSL https://ollama.com/install.sh | sh</code></li>
+      <li>Pull a model: <code>ollama pull phi3</code></li>
+      <li>Start the server: <code>ollama serve</code></li>
+      <li>Test it: <code>ollama run phi3 "Summarize this shift handover..."</code></li>
+    </ul>
+  </section>
+
+  <section id="prompt-templates">
+    <h2>Prompt Templates</h2>
+    <p>Copy-paste these prompts into your terminal with <code>ollama run phi3 "</code><i>prompt</i>"</code>.</p>
+    <h3>Shift Handover Summary</h3>
+    <pre>You are a nurse educator summarizing a shift handover for nursing students.
+Produce exactly 3 bullet points covering:
+1. Patient condition status
+2. Treatments/interventions given this shift
+3. Pending tasks or follow-up needed
+Keep it under 50 words. Use plain English. Do not include any patient identifiers.
+PATIENT DATA:
+{{INSERT_CLINICAL_NOTES_HERE}}</pre>
+
+  <h3>Documentation Summary</h3>
+  <pre>You are a nurse educator condensing nursing documentation into a patient summary for interdisciplinary teams.
+Write a 3-paragraph summary covering:
+- Admission reason and course
+- Major interventions performed
+- Discharge status and home instructions
+Keep each paragraph to 3 sentences max. Plain English only. No PHI.</pre>
+
+  <h3>Scheduling Prep</h3>
+  <pre>You are a nurse educator preparing a weekly schedule for clinical rotations.
+Given these course objectives and available shift slots, generate a balanced 5-day clinical schedule for 8 senior nursing students.
+Course objectives:
+- Medication administration observation
+- Shift handover practice
+- Wound assessment skill-building
+
+Available shift slots:
+{{INSERT_SLOTS_HERE}}
+Constraints: No student works more than 2 consecutive night shifts. Each preceptor supervises max 2 students.</pre>
+
+  <h3>Patient Follow-Up Framing</h3>
+  <pre>You are a nurse educator helping a nurse draft a patient follow-up communication.
+Given the patient's discharge diagnosis and home care instructions, write a brief
+follow-up email (max 150 words) to the patient's primary care provider.
+DISCHARGE DIAGNOSIS: {{INSERT_DIAGNOSIS}}
+HOME CARE INSTRUCTIONS:
+{{INSERT_HOME_CARE}}
+PROVIDER EMAIL CONTEXT: Brief update on recovery, any concerns, recommended follow-up timeline.</pre>
+  </section>
+
+  <section id="privacy-and-ethics">
+    <h2>Privacy and Ethics</h2>
+    <ul>
+      <li>All AI processing occurs locally — no data leaves your machine</li>
+      <li>Never include real patient identifiers in prompts</li>
+      <li>This guide is education-only; no medical advice is provided or implied</li>
+      <li>HIPAA-compliant by design: zero cloud transmission</li>
+    </ul>
+  </section>
+
+  <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #ddd; font-size: 0.9rem; color: #666;">
+    <p>Credits: Asadle Dynamics, LLC</p>
+    <p>License: MIT <code>Copyright (c) 2026 Asdale Dynamics, LLC</code></p>
+  </footer>
+</body>
+</html>
